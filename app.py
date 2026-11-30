@@ -88,3 +88,4 @@ with col_right:
                     contents=prompt
                 )
                 st.markdown(response.text)
+

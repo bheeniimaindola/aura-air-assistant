@@ -1,5 +1,6 @@
 import requests
-import random
+import streamlit as st
+
 
 class AQIService:
     PRESETS = {
@@ -35,14 +36,14 @@ class AQIService:
         if api_key and lat and lon:
             try:
                 url = f"http://api.openweathermap.org/data/2.5/air_pollution?lat={lat}&lon={lon}&appid={api_key}"
-                res = requests.get(url, timeout=4).json()
+                res = requests.get(url, timeout=5).json()
                 components = res['list'][0]['components']
                 pm25 = float(components.get('pm2_5', 50.0))
                 pm10 = float(components.get('pm10', 80.0))
-                
+
                 aqi = int(pm25 * 2.1)
                 status = "Hazardous" if aqi > 300 else ("Unhealthy" if aqi > 150 else "Moderate")
-                
+
                 return {
                     "aqi": aqi,
                     "pm25": pm25,
@@ -59,6 +60,9 @@ class AQIService:
         data["is_live"] = False
         return data
 
-    
+
+@st.cache_data(ttl=300)
+def get_cached_telemetry(preset_name):
+    return AQIService.get_telemetry(preset_name=preset_name)
 
 
