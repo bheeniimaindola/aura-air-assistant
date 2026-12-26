@@ -1,17 +1,21 @@
-# Aura — Urban Air Quality & Daily Routine Assistant
+# Aura Air Assistant — Solving "Actionable Latency" in Delhi-NCR
 
-## Chosen Vertical
-PromptWars Challenge 06 — Urban Air Quality Assistant. Designed for urban residents (including people who want quick, direct guidance without navigating complex menus) to check air quality telemetry and get daily routines.
+**Live App:** [https://aura-air-assistant.streamlit.app/](https://aura-air-assistant.streamlit.app/)  
+**Challenge 01 Research Teardown:** [LinkedIn Post (`#ProveItWithIRYS`)](https://lnkd.in/p/gGPebZCK)
 
-## Approach and Logic
-- Combines atmospheric telemetry presets/data with personal context inputs (health profile, commute mode, air purifier availability, indoor plants, and sealed windows/doors) in `app.py`.
-- Computes quantified health and environmental impact metrics (`ImpactCalculator`) and builds a structured context prompt (`PromptBuilder`) sent to Google GenAI (`gemini-2.5-flash`) when an API key is available, with a fallback routine when `GEMINI_API_KEY` is unset.
+## The Problem: Actionable Latency
+Every winter in Delhi-NCR, air-quality dashboards scream lagged city-wide numbers (e.g., AQI 337 — *"Very Poor"*), leaving commuters with vague advice and zero immediate feedback. This creates **Actionable Latency**—a point-of-decision intention–action gap that triggers **Alert Fatigue** and causes users to mute notifications.
 
-## How the Solution Works
-1. User selects an atmospheric preset and personal context options in the Streamlit sidebar.
-2. The dashboard renders AQI gauge and sensor metrics alongside impact cards.
-3. Clicking **Generate My Smog-Aware Routine** sends the structured prompt to `gemini-2.5-flash` (or displays the fallback routine if no API key is configured) covering safe ventilation windows, commute strategy, indoor safety hacks, and low-emission swaps.
+## The Solution
+**Aura Air Assistant** converts passive AQI severity reporting into **pre-departure, actionable micro-nudges**:
+- **AQI Presets & Live Fallback (`engine/aqi_service.py`):** Reliable air-quality ingestion with instant fallback presets so commuters aren't blocked by API downtime.
+- **Personal Impact & Risk Scoring (`engine/impact_calculator.py`):** Calculates estimated PM2.5 inhalation reduction, CO2e savings, and personal exposure risk scores.
+- **Structured AI Coaching (`engine/prompt_builder.py`):** Generates grounded, context-aware Gemini prompts tailored to daily routines rather than generic "wear a mask" alerts.
+- **Interactive UI (`UI/components.py` & `app.py`):** Clean Streamlit interface built for fast pre-departure decision-making.
 
-## Assumptions Made
-- `GEMINI_API_KEY` is supplied via environment variables rather than hardcoded in source files.
-- Preset/mock telemetry and fallback routines allow the UI and workflow to be inspected even when live external APIs or keys are unavailable.
+## Quickstart (Run Locally)
+```bash
+git clone [https://github.com/bheeniimaindola/aura-air-assistant.git](https://github.com/bheeniimaindola/aura-air-assistant.git)
+cd aura-air-assistant
+pip install -r requirements.txt
+streamlit run app.py
